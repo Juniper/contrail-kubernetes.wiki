@@ -22,6 +22,8 @@ by default AWS images run 3.10.0-123.8.1.el7.x86_64; that version has a kernel b
 3. patch origin so that deployer accesses the masters via “kubernetes.default.svc.cluster.local” rather than via its machine hostname.  
    https://github.com/openshift/origin/compare/master...pedro-r-marques:deployer-config
 
+4. Pass network labels to deployer pods
+
 - build origin.
 - build kube-network-manager against the same version of origin.
      https://github.com/Juniper/contrail-kubernetes/pull/66
@@ -36,6 +38,10 @@ ENV HOME /root
 ENTRYPOINT ["/usr/bin/openshift-sti-build"]
 ```
 
+# k8s
+Issue:
+- endpoint validation is rejecting link local addresses.
+
 # Deployment (origin)
 1. When generating the master certificates, add “kubernetes.default.svc.cluster.local” and “172.30.0.1” as hostnames.
 2. change network plugin to “opencontrail”.
@@ -44,7 +50,6 @@ ENTRYPOINT ["/usr/bin/openshift-sti-build"]
 {'read-only-port': ['10255'], 'resolv-conf': []}
 
 # Deployment (contrail)
-1. Need patch for status reporting in opencontrail-kubelet
 
 - Use steps in openshift-ansible.
 https://github.com/pedro-r-marques/openshift-ansible/tree/opencontrail
