@@ -11,24 +11,23 @@ Topology:
 - Upgrade to current release (kernel 3.10.0-229.14.1.el7.x86_64)  
 by default AWS images run 3.10.0-123.8.1.el7.x86_64; that version has a kernel bug in the GRO offload mechanism that makes the kernel crash.
 
-# Origin
-1. patch github.com/openshift/source-to-image  
-   https://github.com/openshift/source-to-image/pull/311  
-   This is required to enable the STI docker container to inherit the network settings from the builder pod.
+# OpenShift Origin
 
-2. patch origin so that it passes network settings from builder pod to source-to-image  
-   https://github.com/openshift/origin/compare/master...pedro-r-marques:sti_network
+1. patch origin so that it passes network settings from builder pod to source-to-image  
+   https://github.com/openshift/origin/pull/5372
 
-3. patch origin so that deployer accesses the masters via “kubernetes.default.svc.cluster.local” rather than via its machine hostname.  
+2. patch origin so that deployer accesses the masters via “kubernetes.default.svc.cluster.local” rather than via its machine hostname.  
    https://github.com/openshift/origin/compare/master...pedro-r-marques:deployer-config
 
-4. Pass network labels to deployer pods
+3. Pass network labels to deployer pods
+   https://github.com/openshift/origin/pull/5149
 
 - build origin.
 - build kube-network-manager against the same version of origin.
      https://github.com/Juniper/contrail-kubernetes/pull/66
 
 (1) create openshift/origin-sti-builder container and push it to the nodes.
+(2) create openshift/origin-deploy container and push it to the nodes.
 ```
 FROM openshift/origin
 
