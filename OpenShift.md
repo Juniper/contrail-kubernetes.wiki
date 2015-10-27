@@ -13,13 +13,11 @@ by default AWS images run 3.10.0-123.8.1.el7.x86_64; that version has a kernel b
 
 # OpenShift Origin
 
-1. patch origin so that it passes network settings from builder pod to source-to-image  
-   https://github.com/openshift/origin/pull/5372
 
-2. patch origin so that deployer accesses the masters via “kubernetes.default.svc.cluster.local” rather than via its machine hostname.  
+1. patch origin so that deployer accesses the masters via “kubernetes.default.svc.cluster.local” rather than via its machine hostname.  
    https://github.com/openshift/origin/compare/master...pedro-r-marques:deployer-config
 
-3. Pass network labels to deployer pods
+2. Pass network labels to deployer pods
    https://github.com/openshift/origin/pull/5149
 
 - build origin.
