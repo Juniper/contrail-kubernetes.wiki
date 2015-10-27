@@ -15,7 +15,7 @@ by default AWS images run 3.10.0-123.8.1.el7.x86_64; that version has a kernel b
 
 
 1. patch origin so that deployer accesses the masters via “kubernetes.default.svc.cluster.local” rather than via its machine hostname.  
-   https://github.com/openshift/origin/compare/master...pedro-r-marques:deployer-config
+   https://github.com/openshift/origin/pull/5435
 
 2. Pass network labels to deployer pods
    https://github.com/openshift/origin/pull/5149
